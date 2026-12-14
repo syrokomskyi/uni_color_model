@@ -3,6 +3,10 @@
 All notable changes to the project `UniColorModel` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 0.2.1
+
+- Upgraded dependency constraints: `wfile` ^0.5.4 (accepts the xml 7 / mime 2 line), `lints` 6.x. Published constraint no longer pins downstream consumers to wfile 0.4.x.
+
 ## 0.2.0
 - Completed the unfinished upstream refactor of `UniPalette.iterableInt`: the author's tests encode the intended 5-channel layout (RGB right-aligned as `[0, 0, r, g, b]`, the packed alpha byte being a packing artifact), and both palette tests now run unskipped: 65/65 green.
 
