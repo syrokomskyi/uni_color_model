@@ -14,7 +14,7 @@ class Names {
           if (names[i].isNotEmpty) languageCodes[i]: names[i],
       });
 
-  /// <language code, name>
+  /// `<language code, name>`
   final Map<String, String> map;
 
   /// A name by [languageCode].
