@@ -57,11 +57,26 @@ class UniPalette<T> {
           ' We have: ${iterable.length} $iterable');
     }
 
-    throw UnimplementedError();
+    // The RGB channels are right-aligned in the universal 5-channel
+    // container: [0, 0, r, g, b]. The alpha byte of the packed int is
+    // a packing artifact (see [UniPalette.file]): the RGB representation
+    // does not carry alpha, so [hasAlpha] is always .
+    final list = [
+      for (final v in iterable)
+        NumColor<int>(
+          model: ColorModel.rgb,
+          hasAlpha: false,
+          channels: [
+            0,
+            0,
+            (v >> 16) & 0xff,
+            (v >> 8) & 0xff,
+            v & 0xff,
+          ],
+        ) as UniColor<T>,
+    ];
 
-    // TODO final list = [for (final v in iterable) v.rgb] as List<UniColor<T>>;
-
-    //return UniPalette(list);
+    return UniPalette(list);
   }
 
   /// Name of palette.

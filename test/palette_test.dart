@@ -38,9 +38,7 @@ void main() {
       expect(palette.count, 2);
       expect(palette.list.first.channels, [0x00, 0x00, 0x00, 0x00, 0x00]);
       expect(palette.list.last.channels, [0x00, 0x00, 0xff, 0xff, 0xff]);
-    },
-    skip: 'UniPalette.iterableInt is unimplemented upstream — '
-        'see the TODO in palette.dart; the alpha/channel layout was never finalized');
+    });
 
     test('grey_0_255', () {
       final palette = UniPalette<int>.file(
@@ -48,8 +46,6 @@ void main() {
         ColorModel.rgb,
       );
       expect(palette.count, 256);
-    },
-    skip: 'UniPalette.iterableInt is unimplemented upstream — '
-        'see the TODO in palette.dart; the alpha/channel layout was never finalized');
+    });
   });
 }

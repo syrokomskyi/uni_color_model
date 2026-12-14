@@ -4,6 +4,7 @@ All notable changes to the project `UniColorModel` will be documented in this fi
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
 ## 0.2.0
+- Completed the unfinished upstream refactor of `UniPalette.iterableInt`: the author's tests encode the intended 5-channel layout (RGB right-aligned as `[0, 0, r, g, b]`, the packed alpha byte being a packing artifact), and both palette tests now run unskipped: 65/65 green.
 
 - Provided converters and extractors for `UniColor<int>`.
 - Provided name, license and source to `UniPalette`.
