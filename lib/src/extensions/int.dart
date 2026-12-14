@@ -1,157 +1,44 @@
 part of '../../uni_color_model.dart';
 
-/// TODO(sign): Separated package `int_color`? `bit_extractor`?
-extension ColorModelIntExt on int {
-  /// The value of the channel [n] from [int] when the channels have
-  /// sizes [depth].
-  /// [depth] should be in range [1; 64].
-  /// [n] should be in range [0; 64].
-  /// Multiply [n] * [depth] should be less or equal 53 for Web and 64 for others.
-  /// [channels] How many channels we have. Range [1; 64]. Default value is 5
-  /// because [UniColor] has 5 channels.
-  /// [reverse] The first channel starts on the right side of the number.
-  int channelFromIntDepth(
-    int n,
-    int depth, {
-    int channels = 5,
-    bool reverse = true,
-  }) {
-    final k = reverse ? channels - n - 1 : n;
-    return (this >> (depth * k)) & fillWithOnesRight(depth);
-  }
+/// [int] doesn't know about the color representation:
+/// the extension name interprets it.
+extension ColorModelInt8Ext on int {
+  /// The zero channel of this color in an 8 bit value.
+  int get int8Channel0Color => (0xff000000 & this) >> 24;
 
-  /// ! Ignores out of range bits from left.
-  int channelFromIntDepths(
-    int n,
-    List<int> depths, {
-    bool reverse = true,
-  }) {
-    final ds = reverse ? depths : depths.reversed.toList(growable: false);
-    final shift = ds.sublist(n + 1).summarize;
-    final l = ds[n];
-    return (this >> shift) & fillWithOnesRight(l);
-  }
+  /// The first channel of this color in an 8 bit value.
+  int get int8Channel1Color => (0x00ff0000 & this) >> 16;
 
-  /// See [ColorModelListIntExt.packToInt8].
-  List<int> get unpackFromInt8 => switch (this) {
-        == 0x00 => <int>[],
-        <= 0xff => [
-            0xff & this,
-          ],
-        <= 0xffff => [
-            0xff & (this >> 8),
-            0xff & this,
-          ],
-        <= 0xffffff => [
-            0xff & (this >> 16),
-            0xff & (this >> 8),
-            0xff & this,
-          ],
-        <= 0xffffffff => [
-            0xff & (this >> 24),
-            0xff & (this >> 16),
-            0xff & (this >> 8),
-            0xff & this,
-          ],
-        <= 0xffffffffff => [
-            0xff & (this >> 32),
-            0xff & (this >> 24),
-            0xff & (this >> 16),
-            0xff & (this >> 8),
-            0xff & this,
-          ],
-        _ => throw ArgumentError('Supported int <= 0xffffffffff (5 bytes).'),
-      };
+  /// The second channel of this color in an 8 bit value.
+  int get int8Channel2Color => (0x0000ff00 & this) >> 8;
 
-  List<int> unpackFromIntDepth(
-    int depth, {
-    bool reverse = true,
-  }) {
-    if (depth == 8 && reverse) {
-      return unpackFromInt8;
-    }
+  /// The third channel of this color in an 8 bit value.
+  int get int8Channel3Color => (0x000000ff & this) >> 0;
 
-    final r = switch (this) {
-      == 0x00 => <int>[],
-      <= 0xff => [
-          channelFromIntDepth(0, depth),
-        ],
-      <= 0xffff => [
-          channelFromIntDepth(0, depth),
-          channelFromIntDepth(1, depth),
-        ],
-      <= 0xffffff => [
-          channelFromIntDepth(0, depth),
-          channelFromIntDepth(1, depth),
-          channelFromIntDepth(2, depth),
-        ],
-      <= 0xffffffff => [
-          channelFromIntDepth(0, depth),
-          channelFromIntDepth(1, depth),
-          channelFromIntDepth(2, depth),
-          channelFromIntDepth(3, depth),
-        ],
-      <= 0xffffffffff => [
-          channelFromIntDepth(0, depth),
-          channelFromIntDepth(1, depth),
-          channelFromIntDepth(2, depth),
-          channelFromIntDepth(3, depth),
-          channelFromIntDepth(4, depth),
-        ],
-      _ => throw ArgumentError('Supported int <= 0xffffffffff (5 bytes).'),
-    };
+  /// For example, ARGB, AHSV.
+  int get int8Channels0123 => this & 0xffffffff;
 
-    return reverse ? r : r.reversed.toList();
-  }
+  /// For example, ACMYK.
+  int get int8Channels01234 => this & 0xffffffffff;
 
-  /// ! Ignores out of range bits from left.
-  List<int> unpackFromIntDepths(
-    List<int> depths, {
-    bool reverse = true,
-  }) {
-    final l = depths.summarize;
-    final mask = fillWithOnesRight(l);
-    final v = this & mask;
-    final r = switch (depths.length) {
-      == 0 => <int>[],
-      <= 1 => [
-          v.channelFromIntDepths(0, depths),
-        ],
-      <= 2 => [
-          v.channelFromIntDepths(0, depths),
-          v.channelFromIntDepths(1, depths),
-        ],
-      <= 3 => [
-          v.channelFromIntDepths(0, depths),
-          v.channelFromIntDepths(1, depths),
-          v.channelFromIntDepths(2, depths),
-        ],
-      <= 4 => [
-          v.channelFromIntDepths(0, depths),
-          v.channelFromIntDepths(1, depths),
-          v.channelFromIntDepths(2, depths),
-          v.channelFromIntDepths(3, depths),
-        ],
-      <= 5 => [
-          v.channelFromIntDepths(0, depths),
-          v.channelFromIntDepths(1, depths),
-          v.channelFromIntDepths(2, depths),
-          v.channelFromIntDepths(3, depths),
-          v.channelFromIntDepths(4, depths),
-        ],
-      _ => throw ArgumentError('Supported int <= 0xffffffffff (5 bytes).'),
-    };
+  /// For example, RGB, XYZ.
+  int get int8Channels123 => this & 0xffffff;
 
-    return reverse ? r : r.reversed.toList();
-  }
+  /// For example, CMYK.
+  int get int8Channels1234 => this & 0xffffffff;
 
-  /// 2 ^ this
-  int get pow2N => pow(2, this).round();
+  /// For example, ARGB.
+  String get int8Channels0123HexColor => int8Channels0123.hex(8);
 
-  /// Converts to hexadecimal [String] value with [n] padding left [filler].
-  String hex([int n = 2, String filler = '0']) =>
-      toRadixString(16).padLeft(n, filler);
+  /// For example, RGB.
+  String get int8Channels123HexColor => int8Channels123.hex(6);
+
+  /// For example, CMYK.
+  String get int8Channels1234HexColor => int8Channels1234.hex(8);
+
+  /// For example, ACMYK.
+  String get int8Channels01234HexColor => int8Channels01234.hex(10);
+
+  /// Converts to hexadecimal [String] value with [n] padding left zeroes.
+  String hex([int n = 2]) => toRadixString(16).padLeft(n, '0');
 }
-
-/// [int] with filled [n] bits from right.
-int fillWithOnesRight(int n) => (1 << n) - 1;

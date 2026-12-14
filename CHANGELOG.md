@@ -3,6 +3,10 @@
 All notable changes to the project `UniColorModel` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 0.2.2
+
+- Rollback-forward: restored the full typed-color API surface of 0.2.0 (`RgbInt8Color`, `ArgbInt8Color`, `Cmyk`, converters, extensions) that 0.2.1 inadvertently dropped. 0.2.1 shipped an incomplete channel-model redesign and broke downstream consumers; the redesign continues on the `redesign-5channel` branch toward a future 0.3.0. Dependency constraints stay modern: `wfile` ^0.5.4 (xml 7 / mime 2 line), `lints` 6.x.
+
 ## 0.2.1
 
 - Upgraded dependency constraints: `wfile` ^0.5.4 (accepts the xml 7 / mime 2 line), `lints` 6.x. Published constraint no longer pins downstream consumers to wfile 0.4.x.

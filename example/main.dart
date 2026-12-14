@@ -3,11 +3,8 @@
 import 'package:uni_color_model/uni_color_model.dart';
 
 void main() {
-  // CMYK with alpha
-  {
-    final c = 0x6fde0a1b2c.acmyk;
-    print(c.int40.hex(10));
-    print(c.hasAlpha);
-    print('Cyan channel: #${c.c.hex()}');
-  }
+  final c = 0x1805db.rgbInt8ToRgbInt8Color;
+  print(c.int24Hex);
+  print(c.hasAlpha);
+  print('Red channel: #${c.r.hex()}');
 }
