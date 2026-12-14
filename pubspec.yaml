@@ -25,7 +25,7 @@ dependencies:
   wfile: ^0.5.4
 
 dev_dependencies:
-  lints: ^3.0.0
+  lints: ^6.1.0
   test: ^1.25.2
 
 screenshots:
