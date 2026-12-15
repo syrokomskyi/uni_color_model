@@ -83,9 +83,15 @@ class NumColor<T extends num> extends UniColor<T> {
 
   /// `true` when [channel0]s are equal.
   @override
-  bool equalChannel0(UniColor<T> b, {int decimals = -1}) => (channel0 ?? 0)
-      .toDouble()
-      .equalWithDecimals((b.channel0 ?? 0).toDouble(), decimals: decimals);
+  bool equalChannel0(UniColor<T> b, {int decimals = -1}) {
+    if (channel0 == null || b.channel0 == null) {
+      return channel0 == b.channel0;
+    }
+
+    return channel0!
+        .toDouble()
+        .equalWithDecimals(b.channel0!.toDouble(), decimals: decimals);
+  }
 
   /// `true` when [channel1]s are equal.
   @override

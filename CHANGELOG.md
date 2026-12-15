@@ -3,6 +3,13 @@
 All notable changes to the project `UniColorModel` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Preserved opaque and explicit alpha when loading RGB/ARGB palette files, with deliberate validation for malformed rows and out-of-range channels.
+- Unified hexadecimal string normalization across validators and converters, including optional `#`, whitespace, mixed case, and documented RGB shorthand forms; malformed input now throws `FormatException` and missing channels no longer return sentinel `-1` values.
+- Restored value-object semantics for `UniColor` and `Names`: deep equality, stable hash codes, effective multilingual names, and accurate `hasName` behavior.
+- Corrected single-channel double-to-hex formatting, removed dead redesign residue, aligned CI with the active branches and strict analyzer gate, refreshed `wfile`, and rewrote converter documentation around executable APIs.
+
 ## 0.2.2
 
 - Rollback-forward: restored the full typed-color API surface of 0.2.0 (`RgbInt8Color`, `ArgbInt8Color`, `Cmyk`, converters, extensions) that 0.2.1 inadvertently dropped. 0.2.1 shipped an incomplete channel-model redesign and broke downstream consumers; the redesign continues on the `redesign-5channel` branch toward a future 0.3.0. Dependency constraints stay modern: `wfile` ^0.5.4 (xml 7 / mime 2 line), `lints` 6.x.

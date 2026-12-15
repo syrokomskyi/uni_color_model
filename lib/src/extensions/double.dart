@@ -9,7 +9,7 @@ extension ColorModelDoubleExt on double {
   int get int8ChannelColor => (this * 255).round();
 
   /// [int8ChannelColor] converted to hexadecimal [String].
-  String get int8ChannelHexColor => int8ChannelColor.hex(6);
+  String get int8ChannelHexColor => int8ChannelColor.hex(2);
 
   bool get isNearZero => isNear(0.0);
 

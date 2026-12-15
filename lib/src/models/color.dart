@@ -1,5 +1,8 @@
 part of '../../uni_color_model.dart';
 
+const ListEquality<int> _intListEquality = ListEquality<int>();
+const ListEquality<dynamic> _dynamicListEquality = ListEquality<dynamic>();
+
 /// The universal class for color.
 /// The values can represent any [ColorModel] with opacity typed [T].
 /// [T] can be [int], [double], [String], etc.
@@ -64,24 +67,36 @@ class UniColor<T> implements Comparable<UniColor<T>> {
 
   /// Color names.
   final Names? _names;
-  Names get names => _names ?? Names({defaultLanguage: name});
+  Names get names {
+    final map = _names == null
+        ? <String, String>{}
+        : Map<String, String>.of(_names!.map);
+    final effectiveName = _name ?? map[defaultLanguage];
+    if (effectiveName != null && effectiveName.isNotEmpty) {
+      map[defaultLanguage] = effectiveName;
+    }
+
+    return Names(map);
+  }
 
   /// Some palettes can have a group for color.
   final String group;
 
-  bool get hasName => names.map.isNotEmpty;
+  bool get hasName => names.map.values.any((name) => name.isNotEmpty);
 
   @override
   bool operator ==(Object other) =>
       other is UniColor<T> &&
-      channelDepths == other.channelDepths &&
-      channelRanges == other.channelRanges &&
+      _intListEquality.equals(channelDepths, other.channelDepths) &&
+      _dynamicListEquality.equals(channelRanges, other.channelRanges) &&
       model == other.model &&
       channelPresentation == other.channelPresentation &&
       equalChannels(other) &&
       index == other.index &&
       code == other.code &&
+      defaultLanguage == other.defaultLanguage &&
       name == other.name &&
+      names == other.names &&
       group == other.group;
 
   /// `true` when [channel0]s are equal.
@@ -144,9 +159,9 @@ class UniColor<T> implements Comparable<UniColor<T>> {
       ' `$group`';
 
   @override
-  int get hashCode => [
-        channelDepths,
-        channelRanges,
+  int get hashCode => Object.hash(
+        _intListEquality.hash(channelDepths),
+        _dynamicListEquality.hash(channelRanges),
         model,
         channelPresentation,
         channel0,
@@ -156,8 +171,9 @@ class UniColor<T> implements Comparable<UniColor<T>> {
         channel4,
         index,
         code,
+        defaultLanguage,
         name,
         names,
         group,
-      ].hashCode;
+      );
 }

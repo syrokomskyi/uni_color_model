@@ -1,5 +1,8 @@
 part of '../uni_color_model.dart';
 
+bool _isInt8ArgbChannelDepths(List<int> channelDepths) =>
+    const ListEquality<int>().equals(channelDepths, const [8, 8, 8, 8]);
+
 /// A palette with colors [UniColor].
 /// See structures into the `README`.
 /// [T] is a type for [UniColor].
@@ -21,7 +24,7 @@ class UniPalette<T> {
     if (model != ColorModel.rgb) {
       throw UnimplementedError('$model');
     }
-    if (channelDepths != const [8, 8, 8, 8]) {
+    if (!_isInt8ArgbChannelDepths(channelDepths)) {
       throw UnimplementedError('Channel depths `$channelDepths`.');
     }
 
@@ -31,9 +34,22 @@ class UniPalette<T> {
     }
 
     final list = l.map((c) {
+      if (c.length != 3 && c.length != 4) {
+        throw FormatException(
+          'Palette rows must contain 3 RGB or 4 ARGB int8 channels.',
+          c,
+        );
+      }
+      if (c.any((channel) => channel < 0 || channel > 255)) {
+        throw FormatException(
+          'Palette channels must be in the inclusive range 0..255.',
+          c,
+        );
+      }
+
       final hasAlpha = c.length == 4;
       final pc = hasAlpha ? c : [0xff, ...c];
-      return pc.argbInt8ToRgbInt8;
+      return pc.argbInt8ToArgbInt8;
     });
 
     return UniPalette.iterableInt(list, model);
@@ -48,16 +64,17 @@ class UniPalette<T> {
     if (model != ColorModel.rgb) {
       throw UnimplementedError('$model');
     }
-    if (channelDepths != const [8, 8, 8, 8]) {
+    if (!_isInt8ArgbChannelDepths(channelDepths)) {
       throw UnimplementedError('Channel depths `$channelDepths`.');
     }
 
-    if (iterable.length < 2) {
+    final values = iterable.toList(growable: false);
+    if (values.length < 2) {
       throw ArgumentError('The palette should contain 2 or more colors.'
-          ' We have: ${iterable.length} $iterable');
+          ' We have: ${values.length} $values');
     }
 
-    final list = [for (final v in iterable) v.argbInt8ToArgbInt8Color]
+    final list = [for (final v in values) v.argbInt8ToArgbInt8Color]
         as List<UniColor<T>>;
 
     return UniPalette(list);

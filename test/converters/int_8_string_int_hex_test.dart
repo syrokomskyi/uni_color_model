@@ -113,4 +113,57 @@ void main() {
       expect(b.rgbInt8ToRgbInt8StringIntHex, '0a1b2c');
     });
   });
+
+  group('documented flexible hex forms', () {
+    test('RGB accepts hash, whitespace, and mixed case consistently', () {
+      const decorated = '#0A 1b 2C';
+
+      expect(decorated.isRgbInt8HexColor, isTrue);
+      expect(decorated.rgbInt8ToArgbInt8, 0xff0a1b2c);
+      expect(decorated.rgbInt8ToRgbInt8, 0x0a1b2c);
+      expect(decorated.rgbInt8ToRgbInt8ListIntBits, [0x0a, 0x1b, 0x2c]);
+      expect(
+        decorated.rgbInt8ToArgbInt8Color,
+        ArgbInt8Color(
+          channel0: 0xff,
+          channel1: 0x0a,
+          channel2: 0x1b,
+          channel3: 0x2c,
+        ),
+      );
+    });
+
+    test('ARGB accepts hash, whitespace, and mixed case consistently', () {
+      const decorated = '#fF 0a 1B 2c';
+
+      expect(decorated.isArgbInt8HexColor, isTrue);
+      expect(decorated.argbInt8ToArgbInt8, 0xff0a1b2c);
+      expect(decorated.argbInt8ToArgbInt8ListIntBits, [
+        0xff,
+        0x0a,
+        0x1b,
+        0x2c,
+      ]);
+      expect(
+        decorated.argbInt8ToArgbInt8Color,
+        ArgbInt8Color(
+          channel0: 0xff,
+          channel1: 0x0a,
+          channel2: 0x1b,
+          channel3: 0x2c,
+        ),
+      );
+    });
+
+    test('RGB shorthand expands each nibble as documented', () {
+      expect('#a'.rgbInt8ToRgbInt8, 0xaaaaaa);
+      expect('#abc'.rgbInt8ToRgbInt8, 0xaabbcc);
+      expect('a b c'.rgbInt8ToArgbInt8, 0xffaabbcc);
+    });
+
+    test('malformed hex is rejected deliberately', () {
+      expect('not-a-color'.isInt8HexColor, isFalse);
+      expect(() => 'not-a-color'.rgbInt8ToRgbInt8, throwsFormatException);
+    });
+  });
 }

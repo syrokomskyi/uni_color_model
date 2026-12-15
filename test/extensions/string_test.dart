@@ -28,11 +28,17 @@ void main() {
     });
 
     test('int8Channel3Color', () {
-      expect(b.int8Channel3Color, -1);
+      expect(() => b.int8Channel3Color, throwsFormatException);
     });
 
     test('int8Channel4Color', () {
-      expect(b.int8Channel4Color, -1);
+      expect(() => b.int8Channel4Color, throwsFormatException);
+    });
+
+    test('decorated channels are parsed after normalization', () {
+      expect(' #0a 1b 2c '.int8Channel0Color, 0x0a);
+      expect(' #0a 1b 2c '.int8Channel1Color, 0x1b);
+      expect(' #0a 1b 2c '.int8Channel2Color, 0x2c);
     });
 
     test('isArgbInt8HexColor', () {

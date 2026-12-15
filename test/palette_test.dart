@@ -47,5 +47,47 @@ void main() {
       );
       expect(palette.count, 256);
     });
+
+    test('RGB rows default to opaque alpha', () {
+      final palette = UniPalette<int>.file(
+        'test/data/palettes/black_white.json',
+        ColorModel.rgb,
+      );
+
+      expect(palette.list.first.channel0, 0xff);
+      expect(palette.list.last.channel0, 0xff);
+    });
+
+    test('ARGB rows preserve explicit alpha', () {
+      final palette = UniPalette<int>.file(
+        'test/data/palettes/alpha_rgb.json',
+        ColorModel.rgb,
+      );
+
+      expect(palette.list.first.channel0, 0xff);
+      expect(palette.list.first.rgbInt8StringIntHex, '0a141e');
+      expect(palette.list.last.channel0, 0x80);
+      expect(palette.list.last.rgbInt8StringIntHex, '28323c');
+    });
+
+    test('rows with invalid channel counts are rejected deliberately', () {
+      expect(
+        () => UniPalette<int>.file(
+          'test/data/palettes/invalid_row_length.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
+
+    test('rows with out-of-range channel values are rejected deliberately', () {
+      expect(
+        () => UniPalette<int>.file(
+          'test/data/palettes/invalid_channel_value.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
   });
 }

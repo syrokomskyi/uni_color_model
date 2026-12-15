@@ -38,7 +38,7 @@ Share some ❤️ and star repo to support the project.
 ## Usage
 
 ```dart
-final c = 0x1805db.rgbInt8Color;
+final c = 0x1805db.rgbInt8ToRgbInt8Color;
 print(c.int24Hex);
 print(c.hasAlpha);
 print('Red channel: #${c.r.hex()}');
@@ -64,154 +64,37 @@ The number of bits per pixel in a bitmap image. [List of common depths](https://
 
 ## Color Converters
 
-The formulas for color conversion are easily programmable, but we have many converters. So let's summarize them (TODO):
+The implemented conversion surface is intentionally narrower than the long-term universal-color design. Today the package provides executable, tested conversions for:
 
-| alpha | model | type   | depth | structure  | tone           |
-| ----- | ----- | ------ | ----- | ---------- | -------------- |
-| false | cmyk  | double | 4     | ~~double~~ | bits           |
-| true  | rgb   | int    | 8     | int        | dec            |
-|       | hsl   |        | 10    | List       | hex            |
-|       | hsv   |        | 16    | String     | num            |
-|       | xyz   |        | ...   | Map? JSON? | percent double |
-|       |       |        |       |            | percent int    |
+- RGB and ARGB colors with 8-bit integer channels.
+- Packed `int` values, typed `RgbInt8Color`/`ArgbInt8Color` objects, `List<int>` channel rows, and hexadecimal `String` values.
+- RGB without alpha and ARGB with an explicit alpha byte. RGB-to-ARGB conversion deliberately adds opaque alpha `0xff`; ARGB conversion of a six-digit input preserves the packed numeric layout by using alpha `0x00`.
 
-- **alpha** == transparency (channel 0)
-- **model** == channels (1..4)
-- **type** == type channel
-- **depth** == depth per channel, for type `int` only
-- **structure** == how to keep a color
-- **tone** == how to represent a structure
-  - **int bits** == use when `int dec` same `int hex`
-  - **num bits** == generelization of `double` and `int`
+The universal `UniColor` container can carry metadata for other color models, but CMYK/HSL/HSV/XYZ conversion formulas, non-8-bit depths, decimal/percentage strings, and binary strings are not implemented yet.
 
-### Supported combinations
+### Accepted `String<hex>` forms
 
-| model | no alpha | with alpha |
-| ----- | :------: | :--------: |
-| cmyk  |    ✅    |     ✅     |
-| rgb   |    ✅    |     ✅     |
-| hsl   |    ✅    |     ✅     |
-| hsv   |    ✅    |     ✅     |
-| xyz   |    ✅    |     ✅     |
-
-| model | int | double | num |
-| ----- | :-: | :----: | :-: |
-| acmyk | ✅  |   ✅   | ✅  |
-| argb  | ✅  |   ✅   | ✅  |
-| ahsl  | ✅  |   ✅   | ✅  |
-| ahsv  | ✅  |   ✅   | ✅  |
-| axyz  | ✅  |   ✅   | ✅  |
-|       |     |        |     |
-| cmyk  | ✅  |   ✅   | ✅  |
-| rgb   | ✅  |   ✅   | ✅  |
-| hsl   | ✅  |   ✅   | ✅  |
-| hsv   | ✅  |   ✅   | ✅  |
-| xyz   | ✅  |   ✅   | ✅  |
-
-| depth  |  1  |  2  | ... |  8  |  9  | 10  | 11  | 12  | ... | 64  |
-| ------ | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| int    | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  |
-| double | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  |
-| num    | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  | ✅  |
-
-- Supported **depth** means constructing a color with typed channels from `int`.
-- Theoretically, we have the option to create own color model with a single 64-bit channel.
-
-| structure | bits | dec | hex | num | % int | % double |
-| --------- | :--: | :-: | :-: | :-: | :---: | :------: |
-| int       |  ✅  |     |     |     |       |          |
-| List      |  ✅  |     | ✅  | ✅  |  ✅   |    ✅    |
-| String    |  ✅  | ✅  | ✅  |     |  ✅   |    ✅    |
-
-- Supported **structure** means keeping a color in these type (**tone**). For example, `List<int>`, `String<hex>`.
-
-### Structures
-
-#### `int<bits>`
-
-- `0x0a1b2c`
-- `0xff0a1b2c` with alpha
-- `0xabc == 0xaabbcc`
-- `0xa == 0xaaaaaa`
-
-#### `List<bits>`
-
-- `[0xde, 0x0a, 0x1b, 0x2c]`
-
-#### `List<num>`
-
-- `[0.6, 0x0a, 0x1b, 0x2c]`
-
-#### `List<hex>`
-
-- `['0a', '1b', '2c']`
-
-#### `List<% int>`
-
-In range `[0; 100]`.
-
-- `['11%', '22%', '33%']`
-
-#### `List<% double>`
-
-In range `[0.0; 100.0]`.
-
-- `['0.15%', '22.00%', '33.45%']`
-
-#### `String<bits>`
-
-- `10100001101100101100`
-- `000010100001101100101100`
-- `00001010 00011011 00101100` Separated by 8 bits channels.
-- `1011 0010 1100` Separated by 4 bits channels.
-- `100 0011 01100 101100` Separated by 3:4:5:6 bits channels.
-
-#### `String<hex>`
-
-Case insensetivity.
-
-Spaces between channels are allowed.
+Hex parsing is case-insensitive. A leading `#` and whitespace between channels are accepted and normalized consistently by validators, integer converters, object converters, and list converters.
 
 - `'#0a1b2c' == '0a1b2c' == '0a 1b 2c'`
 - `'#ff0a1b2c' == 'ff0a1b2c' == 'ff 0a 1b 2c'`
 - `'#abc' == 'a b c' == 'aabbcc'`
 - `'#a' == 'aaaaaa'`
 
-#### `String<dec>`
+Malformed input is rejected with `FormatException` instead of being shifted, truncated, or represented by sentinel channel values.
 
-Included to TODO below.
+### Naming scheme
 
-- `'12 134 205'`
-- `'255 12 134 205'`
-- `'120' == '120 120 120'`
+Implemented converter names use this schema:
 
-#### `String<% double>`
+`[model][type][depth]To[model][type][depth][structure][tone]`
 
-Included to TODO below.
+Conversions are getters, not zero-argument methods.
 
-- `'0.12 0.134 0.205'`
-- `'1.0 0.12 0.134 0.205'`
-- `'0.120' == '0.12 0.12 0.12'`
-
-#### `String<% int>`
-
-Included to TODO below.
-
-- `'12% 13% 95%'`
-- `'100% 12% 13% 95%'`
-- `'20%' == '20% 20% 20%'`
-
-### Converters (WIP)
-
-A converter name using a these schema:
-
-`[model][type][depth]To[model][type][depth][structure][tone]`.
-
-Examples of uses:
+### Examples
 
 ```dart
-// as ARGB model
-0xff0a1b2c.argbInt8ToArgbInt8StringIntHex();
+final packed = 0xff0a1b2c.argbInt8ToArgbInt8StringIntHex;
 ```
 
 ```text
@@ -219,8 +102,8 @@ ff0a1b2c
 ```
 
 ```dart
-// as ARGB model, auto added alpha
-0x0a1b2c.rgbInt8ToArgbInt8StringIntHex();
+// RGB input, with opaque alpha added deliberately.
+final packed = 0x0a1b2c.rgbInt8ToArgbInt8StringIntHex;
 ```
 
 ```text
@@ -228,23 +111,12 @@ ff0a1b2c
 ```
 
 ```dart
-// as RGB UniColor with int, 16 bits per channel
-0x0a1b2c.rgbInt8ToRgbInt16Color();
+final color = '#0a 1b 2c'.rgbInt8ToRgbInt8Color;
+print(color.int24Hex);
 ```
 
 ```text
-// type: RgbInt16Color
 0a1b2c
-```
-
-```dart
-// as RGB int, 16 bits per channel
-0x0a1b2c.rgbInt8ToRgbInt16();
-```
-
-```text
-// type: int
-000a001b002c
 ```
 
 ## Resources
