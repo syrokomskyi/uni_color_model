@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+### Changed
+
+- Removed the direct `wfile` dependency from the color model. Palette file loading now uses a small conditional `dart:io` adapter, keeping the color and palette model compilable for web and WebAssembly targets while preserving the existing `UniPalette.file` API on file-system platforms.
+
+### Fixed
+
+- Non-integer JSON palette channels are rejected deliberately with `FormatException` instead of depending on incidental runtime casts.
+
 ## 1.1.1
 
 ### Changed

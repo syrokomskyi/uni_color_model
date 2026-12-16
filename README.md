@@ -142,7 +142,7 @@ A palette must contain at least two colors.
 
 ### Load a palette file
 
-`UniPalette.file` reads a JSON list of rows through `wfile`. Each row must contain either three RGB int8 channels or four ARGB int8 channels; three-channel rows become opaque colors.
+`UniPalette.file` reads a JSON list of rows on platforms with file-system access. Each row must contain either three RGB int8 channels or four ARGB int8 channels; three-channel rows become opaque colors.
 
 ```dart
 final palette = UniPalette<int>.file(
@@ -151,11 +151,11 @@ final palette = UniPalette<int>.file(
 );
 ```
 
-File I/O, path semantics, and missing-file behavior belong to the documented `wfile` and constructor contracts; validate input data before relying on it as a trusted palette.
+File I/O is available only when `dart:io` is available. Web and WebAssembly consumers can use the in-memory constructors with palette data loaded through their own platform channel; validate input data before relying on it as a trusted palette.
 
 ## Contracts and limitations
 
-The package is pure Dart and runs wherever the Dart SDK runs.
+The package is pure Dart and runs wherever the Dart SDK runs, including web and WebAssembly targets. Only `UniPalette.file` is platform-specific because file-system access requires `dart:io`; in-memory palette construction remains platform-neutral.
 
 Only RGB/ARGB conversion paths are implemented in practice. CMYK, HSL, HSV, and XYZ appear in the `ColorModel` vocabulary but do not have general conversion implementations.
 

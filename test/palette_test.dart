@@ -92,5 +92,15 @@ void main() {
         throwsA(isA<FormatException>()),
       );
     });
+
+    test('rows with non-integer channel values are rejected deliberately', () {
+      expect(
+        () => UniPalette<int>.file(
+          'test/data/palettes/invalid_channel_type.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
   });
 }

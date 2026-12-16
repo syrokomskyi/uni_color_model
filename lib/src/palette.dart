@@ -28,7 +28,7 @@ class UniPalette<T> {
       throw UnimplementedError('Channel depths `$channelDepths`.');
     }
 
-    final l = WFile(path).readAsJsonListListT<int>();
+    final l = readPaletteJsonRows(path);
     if (l == null) {
       throw ArgumentError('The file `$path` not found.');
     }

@@ -3,7 +3,9 @@ library;
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:wfile/wfile.dart';
+
+import 'src/palette_file_reader_stub.dart'
+    if (dart.library.io) 'src/palette_file_reader_io.dart';
 
 part 'src/converters/color_num.dart';
 part 'src/converters/int_8_string_int_hex.dart';
