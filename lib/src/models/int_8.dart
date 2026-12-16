@@ -19,13 +19,13 @@ class Int8Color extends NumColor<int> {
     super.names,
     super.group,
   }) : super(
-          channelDepths: const [8, 8, 8, 8, 8],
-          channelRanges: const [
-            (0, 255),
-            (0, 255),
-            (0, 255),
-            (0, 255),
-            (0, 255),
-          ],
-        );
+         channelDepths: const [8, 8, 8, 8, 8],
+         channelRanges: const [
+           (0, 255),
+           (0, 255),
+           (0, 255),
+           (0, 255),
+           (0, 255),
+         ],
+       );
 }

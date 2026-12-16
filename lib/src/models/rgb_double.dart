@@ -14,9 +14,5 @@ class RgbDoubleColor extends DoubleColor {
     super.name,
     super.names,
     super.group,
-  }) : super(
-          channel0: 1.0,
-          channel4: 0.0,
-          model: ColorModel.rgb,
-        );
+  }) : super(channel0: 1.0, channel4: 0.0, model: ColorModel.rgb);
 }

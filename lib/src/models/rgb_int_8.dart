@@ -15,10 +15,7 @@ class RgbInt8Color extends Int8Color
     super.name,
     super.names,
     super.group,
-  }) : super(
-          model: ColorModel.rgb,
-          channel4: 0,
-        );
+  }) : super(model: ColorModel.rgb, channel4: 0);
 
   factory RgbInt8Color.rgb(int r, int g, int b) =>
       RgbInt8Color(channel1: r, channel2: g, channel3: b);
@@ -29,28 +26,17 @@ class RgbInt8Color extends Int8Color
     int b,
     int index,
     String name,
-  ) =>
-      RgbInt8Color(
-        channel1: r,
-        channel2: g,
-        channel3: b,
-        index: index,
-        name: name,
-      );
+  ) => RgbInt8Color(
+    channel1: r,
+    channel2: g,
+    channel3: b,
+    index: index,
+    name: name,
+  );
 
   factory RgbInt8Color.rgbName(int r, int g, int b, String name) =>
       RgbInt8Color(channel1: r, channel2: g, channel3: b, name: name);
 
-  factory RgbInt8Color.rgbNames(
-    int r,
-    int g,
-    int b,
-    Names names,
-  ) =>
-      RgbInt8Color(
-        channel1: r,
-        channel2: g,
-        channel3: b,
-        names: names,
-      );
+  factory RgbInt8Color.rgbNames(int r, int g, int b, Names names) =>
+      RgbInt8Color(channel1: r, channel2: g, channel3: b, names: names);
 }

@@ -1,8 +1,10 @@
 part of '../../uni_color_model.dart';
 
 String _normalizeHexBytes(String value) {
-  final compact =
-      value.replaceAll('#', '').replaceAll(RegExp(r'\s+'), '').toLowerCase();
+  final compact = value
+      .replaceAll('#', '')
+      .replaceAll(RegExp(r'\s+'), '')
+      .toLowerCase();
 
   if (compact.isEmpty || !RegExp(r'^[0-9a-f]+$').hasMatch(compact)) {
     throw FormatException('Invalid hexadecimal color.', value);

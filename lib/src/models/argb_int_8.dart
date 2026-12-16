@@ -14,10 +14,7 @@ class ArgbInt8Color extends Int8Color {
     super.name,
     super.names,
     super.group,
-  }) : super(
-          model: ColorModel.rgb,
-          channel4: 0,
-        );
+  }) : super(model: ColorModel.rgb, channel4: 0);
 
   factory ArgbInt8Color.argb(int a, int r, int g, int b) =>
       ArgbInt8Color(channel0: a, channel1: r, channel2: g, channel3: b);

@@ -11,25 +11,18 @@ void main() {
 
     test('argbInt8Color', () {
       expect(
-          c.argbInt8Color,
-          ArgbInt8Color(
-            channel0: 0xff,
-            channel1: 0x0a,
-            channel2: 0x1b,
-            channel3: 0x2c,
-          ));
+        c.argbInt8Color,
+        ArgbInt8Color(
+          channel0: 0xff,
+          channel1: 0x0a,
+          channel2: 0x1b,
+          channel3: 0x2c,
+        ),
+      );
     });
 
     test('argbInt8ListIntBits', () {
-      expect(
-        c.argbInt8ListIntBits,
-        [
-          0xff,
-          0x0a,
-          0x1b,
-          0x2c,
-        ],
-      );
+      expect(c.argbInt8ListIntBits, [0xff, 0x0a, 0x1b, 0x2c]);
     });
 
     test('argbInt8StringIntHex', () {
@@ -44,23 +37,13 @@ void main() {
 
     test('rgbInt8Color', () {
       expect(
-          c.rgbInt8Color,
-          RgbInt8Color(
-            channel1: 0x0a,
-            channel2: 0x1b,
-            channel3: 0x2c,
-          ));
+        c.rgbInt8Color,
+        RgbInt8Color(channel1: 0x0a, channel2: 0x1b, channel3: 0x2c),
+      );
     });
 
     test('rgbInt8ListIntBits', () {
-      expect(
-        c.rgbInt8ListIntBits,
-        [
-          0x0a,
-          0x1b,
-          0x2c,
-        ],
-      );
+      expect(c.rgbInt8ListIntBits, [0x0a, 0x1b, 0x2c]);
     });
 
     test('rgbInt8StringIntHex', () {

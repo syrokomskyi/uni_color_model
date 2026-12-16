@@ -27,20 +27,14 @@ void main() {
 
     test('deep metadata equality uses values rather than list identity', () {
       UniColor<int> color() => UniColor(
-            channelDepths: [8, 8, 8, 8, 8],
-            channelRanges: [
-              (0, 255),
-              (0, 255),
-              (0, 255),
-              (0, 255),
-              (0, 255),
-            ],
-            model: ColorModel.rgb,
-            channel1: 0x0a,
-            channel2: 0x1b,
-            channel3: 0x2c,
-            channel4: 0,
-          );
+        channelDepths: [8, 8, 8, 8, 8],
+        channelRanges: [(0, 255), (0, 255), (0, 255), (0, 255), (0, 255)],
+        model: ColorModel.rgb,
+        channel1: 0x0a,
+        channel2: 0x1b,
+        channel3: 0x2c,
+        channel4: 0,
+      );
 
       final deepA = color();
       final deepB = color();
@@ -50,20 +44,14 @@ void main() {
 
     test('hashCode is stable and consistent with equality', () {
       UniColor<int> color() => UniColor(
-            channelDepths: [8, 8, 8, 8, 8],
-            channelRanges: [
-              (0, 255),
-              (0, 255),
-              (0, 255),
-              (0, 255),
-              (0, 255),
-            ],
-            model: ColorModel.rgb,
-            channel1: 0x0a,
-            channel2: 0x1b,
-            channel3: 0x2c,
-            channel4: 0,
-          );
+        channelDepths: [8, 8, 8, 8, 8],
+        channelRanges: [(0, 255), (0, 255), (0, 255), (0, 255), (0, 255)],
+        model: ColorModel.rgb,
+        channel1: 0x0a,
+        channel2: 0x1b,
+        channel3: 0x2c,
+        channel4: 0,
+      );
 
       final deepA = color();
       final deepB = color();
@@ -89,20 +77,22 @@ void main() {
       expect(first.hashCode, second.hashCode);
     });
 
-    test('explicit default-language name wins inside the effective names map',
-        () {
-      final color = RgbInt8Color(
-        channel1: 0x0a,
-        channel2: 0x1b,
-        channel3: 0x2c,
-        name: 'red',
-        names: const Names({'en': 'rouge', 'de': 'rot'}),
-      );
+    test(
+      'explicit default-language name wins inside the effective names map',
+      () {
+        final color = RgbInt8Color(
+          channel1: 0x0a,
+          channel2: 0x1b,
+          channel3: 0x2c,
+          name: 'red',
+          names: const Names({'en': 'rouge', 'de': 'rot'}),
+        );
 
-      expect(color.name, 'red');
-      expect(color.names['en'], 'red');
-      expect(color.names['de'], 'rot');
-      expect(color.hasName, isTrue);
-    });
+        expect(color.name, 'red');
+        expect(color.names['en'], 'red');
+        expect(color.names['de'], 'rot');
+        expect(color.hasName, isTrue);
+      },
+    );
   });
 }

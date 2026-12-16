@@ -25,7 +25,7 @@ class DoubleColor extends NumColor<double> {
     super.names,
     super.group,
   }) : super(
-          // pointlessly for [double]
-          channelDepths: const [0, 0, 0, 0, 0],
-        );
+         // pointlessly for [double]
+         channelDepths: const [0, 0, 0, 0, 0],
+       );
 }

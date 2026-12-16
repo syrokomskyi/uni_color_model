@@ -14,8 +14,5 @@ class ArgbDoubleColor extends DoubleColor {
     super.name,
     super.names,
     super.group,
-  }) : super(
-          model: ColorModel.rgb,
-          channel4: 0,
-        );
+  }) : super(model: ColorModel.rgb, channel4: 0);
 }

@@ -70,12 +70,15 @@ class UniPalette<T> {
 
     final values = iterable.toList(growable: false);
     if (values.length < 2) {
-      throw ArgumentError('The palette should contain 2 or more colors.'
-          ' We have: ${values.length} $values');
+      throw ArgumentError(
+        'The palette should contain 2 or more colors.'
+        ' We have: ${values.length} $values',
+      );
     }
 
-    final list = [for (final v in values) v.argbInt8ToArgbInt8Color]
-        as List<UniColor<T>>;
+    final list = [
+      for (final v in values) v.argbInt8ToArgbInt8Color,
+    ] as List<UniColor<T>>;
 
     return UniPalette(list);
   }

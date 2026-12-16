@@ -35,12 +35,12 @@ class NumColor<T extends num> extends UniColor<T> {
 
   /// Channel multiplication: `channelN * channelN`.
   NumColor<T> get square => copyWith(
-        channel0: ((channel0 ?? 0) * (channel0 ?? 0)) as T,
-        channel1: (channel1 * channel1) as T,
-        channel2: (channel2 * channel2) as T,
-        channel3: (channel3 * channel3) as T,
-        channel4: (channel4 * channel4) as T,
-      );
+    channel0: ((channel0 ?? 0) * (channel0 ?? 0)) as T,
+    channel1: (channel1 * channel1) as T,
+    channel2: (channel2 * channel2) as T,
+    channel3: (channel3 * channel3) as T,
+    channel4: (channel4 * channel4) as T,
+  );
 
   /// Summarize channels: `channel0 + channel1 + ...`.
   T get summarize =>
@@ -62,24 +62,23 @@ class NumColor<T extends num> extends UniColor<T> {
     String? name,
     Names? names,
     String? group,
-  }) =>
-      NumColor(
-        channelDepths: channelDepths ?? this.channelDepths,
-        channelRanges: channelRanges ?? this.channelRanges,
-        model: model ?? this.model,
-        channelPresentation: channelPresentation ?? this.channelPresentation,
-        channel0: channel0 ?? this.channel0,
-        channel1: channel1 ?? this.channel1,
-        channel2: channel2 ?? this.channel2,
-        channel3: channel3 ?? this.channel3,
-        channel4: channel4 ?? this.channel4,
-        index: index ?? this.index,
-        code: code ?? this.code,
-        defaultLanguage: defaultLanguage ?? this.defaultLanguage,
-        name: name ?? this.name,
-        names: names ?? this.names,
-        group: group ?? this.group,
-      );
+  }) => NumColor(
+    channelDepths: channelDepths ?? this.channelDepths,
+    channelRanges: channelRanges ?? this.channelRanges,
+    model: model ?? this.model,
+    channelPresentation: channelPresentation ?? this.channelPresentation,
+    channel0: channel0 ?? this.channel0,
+    channel1: channel1 ?? this.channel1,
+    channel2: channel2 ?? this.channel2,
+    channel3: channel3 ?? this.channel3,
+    channel4: channel4 ?? this.channel4,
+    index: index ?? this.index,
+    code: code ?? this.code,
+    defaultLanguage: defaultLanguage ?? this.defaultLanguage,
+    name: name ?? this.name,
+    names: names ?? this.names,
+    group: group ?? this.group,
+  );
 
   /// `true` when [channel0]s are equal.
   @override
@@ -88,9 +87,10 @@ class NumColor<T extends num> extends UniColor<T> {
       return channel0 == b.channel0;
     }
 
-    return channel0!
-        .toDouble()
-        .equalWithDecimals(b.channel0!.toDouble(), decimals: decimals);
+    return channel0!.toDouble().equalWithDecimals(
+      b.channel0!.toDouble(),
+      decimals: decimals,
+    );
   }
 
   /// `true` when [channel1]s are equal.

@@ -5,29 +5,32 @@ void main() {
   group('Palette - load from file', () {
     test('absent file', () {
       expect(
-          () => UniPalette<int>.file(
-                'test/data/palettes/absent_file.json',
-                ColorModel.rgb,
-              ),
-          throwsA(isA<ArgumentError>()));
+        () => UniPalette<int>.file(
+          'test/data/palettes/absent_file.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
     });
 
     test('empty', () {
       expect(
-          () => UniPalette<int>.file(
-                'test/data/palettes/empty.json',
-                ColorModel.rgb,
-              ),
-          throwsA(isA<ArgumentError>()));
+        () => UniPalette<int>.file(
+          'test/data/palettes/empty.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
     });
 
     test('1 color', () {
       expect(
-          () => UniPalette<int>.file(
-                'test/data/palettes/1_color.json',
-                ColorModel.rgb,
-              ),
-          throwsA(isA<ArgumentError>()));
+        () => UniPalette<int>.file(
+          'test/data/palettes/1_color.json',
+          ColorModel.rgb,
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
     });
 
     test('2 colors', () {
