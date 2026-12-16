@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.0
+
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.14.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `collection` `>=1.19.1 <=3.0.0`.
+- Updated fleet-internal dependency constraints to the new published line: `wfile` `^1.1.0`.
+- Updated development dependency constraints: `test` `^1.34.0`.
+- Adopted private named initializing formals and removed a redundant non-null assertion while preserving the public constructor API.
+
 ## 1.0.0
 
 ### Changed

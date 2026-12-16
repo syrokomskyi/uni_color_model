@@ -20,13 +20,11 @@ class UniColor<T> implements Comparable<UniColor<T>> {
     this.index,
     this.code = '',
     this.defaultLanguage = 'en',
-    String? name,
-    Names? names,
+    this._name,
+    this._names,
     this.group = '',
-  })  : assert(channelDepths.length == 5),
-        assert(channelRanges.length == 5),
-        _name = name,
-        _names = names;
+  }) : assert(channelDepths.length == 5),
+       assert(channelRanges.length == 5);
 
   /// Bits per channels including [channel0].
   /// [channel0] goes first.
@@ -70,7 +68,7 @@ class UniColor<T> implements Comparable<UniColor<T>> {
   Names get names {
     final map = _names == null
         ? <String, String>{}
-        : Map<String, String>.of(_names!.map);
+        : Map<String, String>.of(_names.map);
     final effectiveName = _name ?? map[defaultLanguage];
     if (effectiveName != null && effectiveName.isNotEmpty) {
       map[defaultLanguage] = effectiveName;
@@ -131,8 +129,10 @@ class UniColor<T> implements Comparable<UniColor<T>> {
 
   void assertSameModel(UniColor<T> b) {
     if (model != b.model) {
-      throw ArgumentError('The color models should be same.'
-          ' $model != ${b.model}');
+      throw ArgumentError(
+        'The color models should be same.'
+        ' $model != ${b.model}',
+      );
     }
   }
 
@@ -147,7 +147,8 @@ class UniColor<T> implements Comparable<UniColor<T>> {
   int compareTo(UniColor<T> b) => '$this'.compareTo('$b');
 
   @override
-  String toString() => ' $channelDepths'
+  String toString() =>
+      ' $channelDepths'
       ' $channelRanges'
       ' $model'
       ' $channelPresentation'
@@ -160,20 +161,20 @@ class UniColor<T> implements Comparable<UniColor<T>> {
 
   @override
   int get hashCode => Object.hash(
-        _intListEquality.hash(channelDepths),
-        _dynamicListEquality.hash(channelRanges),
-        model,
-        channelPresentation,
-        channel0,
-        channel1,
-        channel2,
-        channel3,
-        channel4,
-        index,
-        code,
-        defaultLanguage,
-        name,
-        names,
-        group,
-      );
+    _intListEquality.hash(channelDepths),
+    _dynamicListEquality.hash(channelRanges),
+    model,
+    channelPresentation,
+    channel0,
+    channel1,
+    channel2,
+    channel3,
+    channel4,
+    index,
+    code,
+    defaultLanguage,
+    name,
+    names,
+    group,
+  );
 }
