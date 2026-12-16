@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.1
+
+### Changed
+
+- Rebuilt the README and supporting documentation through `dart_flutter_fresher` according to the Warpgogol documentation standard, including executable conversion examples, RGB/ARGB scope boundaries, palette-file validation contracts, and package-specific agent prompts.
+- Corrected the pubspec description so it no longer overclaims general CMYK/HSL/HSV/XYZ conversion support.
+- Kept the product-specific analyzer exclusions and dual `master`/`develop` CI branch coverage as Fresher inputs.
+
 ## 1.1.0
 
 ### Changed

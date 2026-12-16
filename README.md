@@ -1,215 +1,197 @@
-# Uni(fying) Color Model
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/warpgogol-mark.png) open engineering
 
-![Cover - Unifying Color Model](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/cover.webp)
+Represent RGB and ARGB colors as typed channel values and convert them between integers, hex strings, channel lists, color objects, and palettes in pure Dart.
+The implemented conversion surface is RGB/ARGB int8-centric. Other values in the `ColorModel` enum are model labels, not general color-space conversion implementations.
 
-[![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Pub Package](https://img.shields.io/pub/v/uni_color_model.svg?logo=dart&logoColor=00b9fc&color=blue)](https://pub.dartlang.org/packages/uni_color_model)
-[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model)
-[![Publisher](https://img.shields.io/pub/publisher/uni_color_model)](https://pub.dev/publishers/warpgogol.com)
+API fingerprint:
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/uni_color_model/dart-ci.yml?logo=github-actions&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/pulls)
-[![Issues](https://img.shields.io/github/issues/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/issues)
-[![Pub Score](https://img.shields.io/pub/points/uni_color_model?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/uni_color_model/score)
+```dart
+final color = '0a1b2c'.rgbInt8ToRgbInt8Color;
+final argbHex = color.argbInt8StringIntHex;
+final palette = UniPalette<int>.iterableInt(
+  [0xff000000, 0xffffffff],
+  ColorModel.rgb,
+);
+```
 
-Unified color structure for represent **any** color: model (CMYK, RGB, HSL, etc.), with or without alpha,
-depth per channel, channel-by-channel view (hex, dec, int, double, percentage. string), etc.
-Сan transform the structures.
+[![Pub version](https://img.shields.io/pub/v/uni_color_model.svg)](https://pub.dev/packages/uni_color_model)
+[![CI](https://github.com/syrokomskyi/uni_color_model/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/uni_color_model/actions/workflows/dart-ci.yml)
+[![Pub points](https://img.shields.io/pub/points/uni_color_model)](https://pub.dev/packages/uni_color_model/score)
 
-The easy-to-use and [well-tested](https://github.com/syrokomskyi/uni_color_model/tree/master/test) package.
-Feel free to use it in your awesome projects.
+[pub.dev](https://pub.dev/packages/uni_color_model) | [API reference](https://pub.dev/documentation/uni_color_model/latest/) | [Repository](https://github.com/syrokomskyi/uni_color_model) | [License](https://github.com/syrokomskyi/uni_color_model/blob/master/LICENSE)
 
-When you need to determine the color value by name or vice versa, refer to the package [UniColorName](https://github.com/syrokomskyi/uni_color_name).
+## Quick start
 
-If you're looking for a structured color palette, look at [UniColorPalette](https://github.com/syrokomskyi/uni_color_palette).
+### For coding agents
 
-Share some ❤️ and star repo to support the project.
+Copy a task into your coding agent.
 
-[<img src="https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/dependencies.webp"/>](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/dependencies.webp)
+**Integrate the package:**
 
-| Android | iOS | Linux | MacOS | Windows |              |
-| :-----: | :-: | :---: | :---: | :-----: | :----------- |
-|   ✅    | ✅  |  ✅   |  ✅   |   ✅    | **platform** |
+```text
+Add the Dart package `uni_color_model` to this project.
 
-| Dart | Flutter |         |
-| :--: | :-----: | :------ |
-|  ✅  |   ✅    | **SDK** |
+Inspect the installed package version and public API. Use `package:uni_color_model/uni_color_model.dart` typed color objects and conversion extensions instead of ad hoc integer or hex color manipulation where appropriate, while preserving existing behavior. Keep color-model limitations explicit and handle invalid input deliberately. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
+
+**Normalize RGB hex colors for a design token import:**
+
+```text
+Normalize a small collection of RGB hex color strings with `uni_color_model` in a Dart application.
+
+Parse the strings into typed colors, emit both RGB and opaque ARGB hex forms, reject malformed input deliberately, and print a compact before-and-after table. Inspect the installed package version and public API before changing code. Preserve existing behavior and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
+
+### Deterministic setup
+
+Install the package:
+
+```sh
+dart pub add uni_color_model
+```
+
+Import it:
+
+```dart
+import 'package:uni_color_model/uni_color_model.dart';
+```
+
+Parse an RGB hex string and convert it to ARGB hex:
+
+```dart
+final color = '0a1b2c'.rgbInt8ToRgbInt8Color;
+print(color.argbInt8StringIntHex);
+```
+
+```text
+ff0a1b2c
+```
+
+## Capability map
+
+The package separates a typed color value from its serialized representations. Conversions are extension methods rather than a hidden global registry.
+
+| Member | Kind | Description |
+| --- | --- | --- |
+| `UniColor<T>` | class | Structural color value with model, channels, channel depths, index, code, localized names, and palette grouping metadata. |
+| `NumColor<T>` / `Int8Color` | classes | Numeric color specializations; `Int8Color` fixes five channels to 8-bit ranges. |
+| `ArgbInt8Color` / `RgbInt8Color` | classes | Concrete typed RGB colors with optional alpha in the ARGB form. |
+| `ArgbDoubleColor` / `RgbDoubleColor` | classes | Double-channel RGB forms. |
+| `ColorModel` | enum | Model labels including RGB and other color models; inclusion in the enum does not imply implemented conversion. |
+| `ColorChannelPresentation` | enum | Controls whether integer channel serialization is hex-oriented or decimal-oriented where supported. |
+| `rgbInt8*` / `argbInt8*` extensions | conversion members | Convert RGB/ARGB int8 colors across typed objects, integers, hex strings, and channel lists. |
+| `hex` and string normalization extensions | helpers | Normalize and serialize supported hex channel representations. |
+| `Names` | class | Localized color-name map used by palette entries. |
+| `UniPalette<T>` | class | A named/list-based color palette with lookup, count, source, license, iterable construction, and JSON-list file loading for RGB int8 data. |
+
+Generated API documentation is the exact member inventory; this map defines the intended use surface.
 
 ## Usage
 
-```dart
-final c = 0x1805db.rgbInt8ToRgbInt8Color;
-print(c.int24Hex);
-print(c.hasAlpha);
-print('Red channel: #${c.r.hex()}');
-```
-
-```text
-1805db
-false
-Red channel: #18
-```
-
-See also [UniColorPalette](https://github.com/syrokomskyi/uni_color_palette) `example/all_palettes` folder with Flutter example that visualize palette.
-
-## Color Palettes
-
-See the package [uni_color_palette](https://github.com/syrokomskyi/uni_color_palette).
-
-## Glossary
-
-### [Color depth or Bit depth](https://en.wikipedia.org/wiki/Color_depth)
-
-The number of bits per pixel in a bitmap image. [List of common depths](https://en.wikipedia.org/wiki/Color_depth#List_of_common_depths).
-
-## Color Converters
-
-The implemented conversion surface is intentionally narrower than the long-term universal-color design. Today the package provides executable, tested conversions for:
-
-- RGB and ARGB colors with 8-bit integer channels.
-- Packed `int` values, typed `RgbInt8Color`/`ArgbInt8Color` objects, `List<int>` channel rows, and hexadecimal `String` values.
-- RGB without alpha and ARGB with an explicit alpha byte. RGB-to-ARGB conversion deliberately adds opaque alpha `0xff`; ARGB conversion of a six-digit input preserves the packed numeric layout by using alpha `0x00`.
-
-The universal `UniColor` container can carry metadata for other color models, but CMYK/HSL/HSV/XYZ conversion formulas, non-8-bit depths, decimal/percentage strings, and binary strings are not implemented yet.
-
-### Accepted `String<hex>` forms
-
-Hex parsing is case-insensitive. A leading `#` and whitespace between channels are accepted and normalized consistently by validators, integer converters, object converters, and list converters.
-
-- `'#0a1b2c' == '0a1b2c' == '0a 1b 2c'`
-- `'#ff0a1b2c' == 'ff0a1b2c' == 'ff 0a 1b 2c'`
-- `'#abc' == 'a b c' == 'aabbcc'`
-- `'#a' == 'aaaaaa'`
-
-Malformed input is rejected with `FormatException` instead of being shifted, truncated, or represented by sentinel channel values.
-
-### Naming scheme
-
-Implemented converter names use this schema:
-
-`[model][type][depth]To[model][type][depth][structure][tone]`
-
-Conversions are getters, not zero-argument methods.
-
-### Examples
+The examples assume the import:
 
 ```dart
-final packed = 0xff0a1b2c.argbInt8ToArgbInt8StringIntHex;
+import 'package:uni_color_model/uni_color_model.dart';
 ```
 
-```text
-ff0a1b2c
-```
+### Convert hex strings
 
 ```dart
-// RGB input, with opaque alpha added deliberately.
-final packed = 0x0a1b2c.rgbInt8ToArgbInt8StringIntHex;
-```
-
-```text
-ff0a1b2c
-```
-
-```dart
-final color = '#0a 1b 2c'.rgbInt8ToRgbInt8Color;
-print(color.int24Hex);
+final rgb = '0a1b2c'.rgbInt8ToRgbInt8Color;
+print(rgb.rgbInt8StringIntHex);
+print(rgb.argbInt8StringIntHex);
 ```
 
 ```text
 0a1b2c
+ff0a1b2c
 ```
 
-## Resources
+RGB-to-ARGB conversion adds an opaque `0xff` alpha channel.
 
-Working on this project, I found amazing resources and am grateful to the authors:
+### Convert integers and channel lists
 
-- <https://thecolorapi.com>
-  Pass in any valid color and get conversion into any other format, the name of the color, placeholder images and a multitude of schemes.
-- <https://colorhexmap.com>
-  Get Ready to Explore a World of Color.
-- <https://canva.com/learn/color-tips>
-  10 color inspiration secrets only designers know about.
-- <https://canva.com/colors/color-wheel>
-  Color theory and the color wheel.
-- <https://canva.com/learn/100-color-combinations>
-  100 inspiring color combinations & Free color palette generator.
+```dart
+final color = 0x1805db.rgbInt8ToRgbInt8Color;
+print(color.int24Hex);
+print(color.rgbInt8ListIntBits);
+```
 
-## Welcome to Inspiration
+```text
+1805db
+[24, 5, 219]
+```
 
-Requests and suggestions are warmly welcome.
+### Construct a palette in memory
 
-Contributions are what make the open-source community such a great place to learn, create, and be inspired.
+```dart
+final palette = UniPalette<int>.iterableInt(
+  [0xff000000, 0xffffffff],
+  ColorModel.rgb,
+);
+print(palette.count);
+```
 
-If this is your first contribution, I'll leave you with some of the best links I've found: they will help you get started or/and become even more efficient.
+```text
+2
+```
 
-- [Guide to Making a First Contribution](https://github.com/firstcontributions/first-contributions). You will find the guide in your native language.
-- [How to Contribute to Open Source](https://opensource.guide/how-to-contribute). Longread for deep diving for first-timers and for veterans.
-- [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
+A palette must contain at least two colors.
 
-The package **UniColorModel** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/syrokomskyi/uni_color_model). Feel free to report issues
-or create a pull-request there.
+### Load a palette file
 
-General questions are best asked on
-[StackOverflow](https://stackoverflow.com/questions/tagged/uni_color_model).
+`UniPalette.file` reads a JSON list of rows through `wfile`. Each row must contain either three RGB int8 channels or four ARGB int8 channels; three-channel rows become opaque colors.
 
-And here is a curated list of how you can help:
+```dart
+final palette = UniPalette<int>.file(
+  'colors.json',
+  ColorModel.rgb,
+);
+```
 
-- Report parts of the documentation that are unclear.
-- Fix typos/grammar mistakes.
-- Update the documentation or add examples.
-- Report bugs and scenarios that are difficult to implement.
-- Implement new features by making a pull-request (look below).
+File I/O, path semantics, and missing-file behavior belong to the documented `wfile` and constructor contracts; validate input data before relying on it as a trusted palette.
 
-## TODO (perhaps)
+## Contracts and limitations
 
-Once you start using the **UniColorModel**, it will become easy to choose the functionality to contribute. But if you already get everything you need from this package but have some free time, let me write here what I have planned:
+The package is pure Dart and runs wherever the Dart SDK runs.
 
-- Feautures for this package into `README`.
+Only RGB/ARGB conversion paths are implemented in practice. CMYK, HSL, HSV, and XYZ appear in the `ColorModel` vocabulary but do not have general conversion implementations.
 
-- Dependency to `collection` package. We can do without.
+Hex conversion validates channel count and range for the supported int8 forms. RGB-to-ARGB conversion explicitly adds opaque alpha; ARGB-to-RGB conversion discards alpha.
 
-- Structures `String<int dec>`.
-- Structures `String<percent double>`.
-- Structure `percent<int>`.
+`UniColor` equality is structural. It includes channel metadata, names, indexes, codes, and grouping, not only the numeric channel values. Use targeted channel comparisons when metadata should be ignored.
 
-- Check out the Web platform.
-- Converters between models. See [1](https://pub.dev/packages/color_models), [2](https://dev.to/bytebodger/determining-the-rgb-distance-between-two-colors-4n91), [3](https://github.com/MichaelFenwick/Color).
-- Converters between palettes.
-- How to define your own map for color palette.
+`UniPalette.file` currently supports RGB/ARGB int8 JSON rows only. Palette data validation is deliberate: invalid row lengths and out-of-range channels throw `FormatException`.
 
-- Range checker to each model.
-- Autodetect a model when constructing a `Palette`.
-- `operator[]` for getting a value by color name and vice versa.
+## Verification
 
-- The range of values to check the integrity of the color.
+CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
 
-- A converter name using as extension and constructing by these schema: `color[SourceModel]To[Structure][ResultModel]()`. For example: `colorRgbToIntCmyk`.
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
-- Colors with transparent. <https://ftp.pwg.org/pub/pwg/candidates/cs-pwgmsn20-20130328-5101.1.pdf>
+See [Dart CI](https://github.com/syrokomskyi/uni_color_model/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/uni_color_model/tree/master/test).
 
-- HKS color system. <https://en.m.wikipedia.org/wiki/HKS_(colour_system)>
-- Natural color system. <https://en.m.wikipedia.org/wiki/Natural_Color_System>
+## Contributing
 
-- Color models:
+Read [CONTRIBUTING.md](https://github.com/syrokomskyi/uni_color_model/blob/master/CONTRIBUTING.md) before opening a pull request. Use [GitHub issues](https://github.com/syrokomskyi/uni_color_model/issues) for bug reports and feature proposals.
 
-  - HEX. [1](https://en.wikipedia.org/wiki/Web_colors#Hex_triplet)
-  - HSL & HSV. [1](https://en.wikipedia.org/wiki/HSL_and_HSV)
-  - HWB. [1](https://en.wikipedia.org/wiki/HWB_color_model)
-  - CIE 1931 color space: XYZ [1](https://en.wikipedia.org/wiki/CIE_1931_color_space)
+## Acknowledgements
 
-- CIE-LAB [1](https://en.wikipedia.org/wiki/CIELAB_color_space#CIELAB),
-  CIE-LCH,
-  CIE-LUV,
-  XYY,
-  HUNTER-LAB.
-  [2](https://canva.com/colors/color-meanings/orange)
+No additional acknowledgements are recorded for this package.
 
-- Color characteristics? For ex., LRV: <https://en.m.wikipedia.org/wiki/Light_reflectance_value> -> <https://thelandofcolor.com/lrv-light-reflectance-value-of-paint-colors>
-  CR: <https://en.m.wikipedia.org/wiki/Color_rendering_index>
+## License and attribution
 
-- Articles from <https://en.m.wikipedia.org/wiki/Index_of_color-related_articles>.
+This package is distributed under the [MIT License](https://github.com/syrokomskyi/uni_color_model/blob/master/LICENSE).
 
-It's just a habit of mine: writing down ideas that come to mind while working on a project. I confess that I rarely return to these notes. But now, hopefully, even if you don't have an idea yet, the above notes will help you choose the suitable "feature" and become a contributor to the open-source community.
+Originally created by Andrii Syrokomskyi.
+Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-Created [with ❤️](https://syrokomskyi.com)
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
+
+**Small tools. Serious engineering.**
+
+Read the source. Run the tests. Decide for yourself.
+
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/warpgogol-mark.png) open engineering
