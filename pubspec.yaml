@@ -2,7 +2,7 @@ name: uni_color_model
 description: >-
   A color structure for represent any color: model (CMYK, RGB, HSL, etc.),
   alpha, depth per channel, view, etc. Сan transform the structures.
-repository: https://github.com/signmotion/uni_color_model
+repository: https://github.com/syrokomskyi/uni_color_model
 topics:
   - color
   - model
@@ -22,7 +22,7 @@ environment:
 
 dependencies:
   collection: ">1.17.0 <=3.0.0"
-  wfile: ">=0.5.4 <2.0.0"
+  wfile: ^1.0.0
 
 dev_dependencies:
   lints: ^6.1.0

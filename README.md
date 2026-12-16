@@ -1,31 +1,31 @@
 # Uni(fying) Color Model
 
-![Cover - Unifying Color Model](https://raw.githubusercontent.com/signmotion/uni_color_model/master/images/cover.webp)
+![Cover - Unifying Color Model](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/uni_color_model.svg?logo=dart&logoColor=00b9fc&color=blue)](https://pub.dartlang.org/packages/uni_color_model)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/uni_color_model?logo=github&logoColor=white)](https://github.com/signmotion/uni_color_model)
-[![Publisher](https://img.shields.io/pub/publisher/uni_color_model)](https://pub.dev/publishers/syrokomskyi.com)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model)
+[![Publisher](https://img.shields.io/pub/publisher/uni_color_model)](https://pub.dev/publishers/warpgogol.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/uni_color_model/dart-ci.yml?logo=github-actions&logoColor=white)](https://github.com/signmotion/uni_color_model/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/uni_color_model?logo=github&logoColor=white)](https://github.com/signmotion/uni_color_model/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/uni_color_model?logo=github&logoColor=white)](https://github.com/signmotion/uni_color_model/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/uni_color_model/dart-ci.yml?logo=github-actions&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/uni_color_model?logo=github&logoColor=white)](https://github.com/syrokomskyi/uni_color_model/issues)
 [![Pub Score](https://img.shields.io/pub/points/uni_color_model?logo=dart&logoColor=00b9fc)](https://pub.dev/packages/uni_color_model/score)
 
 Unified color structure for represent **any** color: model (CMYK, RGB, HSL, etc.), with or without alpha,
 depth per channel, channel-by-channel view (hex, dec, int, double, percentage. string), etc.
 Сan transform the structures.
 
-The easy-to-use and [well-tested](https://github.com/signmotion/uni_color_model/tree/master/test) package.
+The easy-to-use and [well-tested](https://github.com/syrokomskyi/uni_color_model/tree/master/test) package.
 Feel free to use it in your awesome projects.
 
-When you need to determine the color value by name or vice versa, refer to the package [UniColorName](https://github.com/signmotion/uni_color_name).
+When you need to determine the color value by name or vice versa, refer to the package [UniColorName](https://github.com/syrokomskyi/uni_color_name).
 
-If you're looking for a structured color palette, look at [UniColorPalette](https://github.com/signmotion/uni_color_palette).
+If you're looking for a structured color palette, look at [UniColorPalette](https://github.com/syrokomskyi/uni_color_palette).
 
 Share some ❤️ and star repo to support the project.
 
-[<img src="https://raw.githubusercontent.com/signmotion/uni_color_model/master/images/dependencies.webp"/>](https://raw.githubusercontent.com/signmotion/uni_color_model/master/images/dependencies.webp)
+[<img src="https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/dependencies.webp"/>](https://raw.githubusercontent.com/syrokomskyi/uni_color_model/master/images/dependencies.webp)
 
 | Android | iOS | Linux | MacOS | Windows |              |
 | :-----: | :-: | :---: | :---: | :-----: | :----------- |
@@ -50,11 +50,11 @@ false
 Red channel: #18
 ```
 
-See also [UniColorPalette](https://github.com/signmotion/uni_color_palette) `example/all_palettes` folder with Flutter example that visualize palette.
+See also [UniColorPalette](https://github.com/syrokomskyi/uni_color_palette) `example/all_palettes` folder with Flutter example that visualize palette.
 
 ## Color Palettes
 
-See the package [uni_color_palette](https://github.com/signmotion/uni_color_palette).
+See the package [uni_color_palette](https://github.com/syrokomskyi/uni_color_palette).
 
 ## Glossary
 
@@ -147,7 +147,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [Summer Guide from Google](https://youtu.be/qGTQ7dEZXZc).
 
 The package **UniColorModel** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/uni_color_model). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/uni_color_model). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on

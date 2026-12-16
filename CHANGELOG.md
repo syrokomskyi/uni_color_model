@@ -9,7 +9,8 @@ All notable changes to this project are documented here. Entries are grouped by 
 ### Changed
 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
-- Widened the `wfile` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+- Narrowed the `wfile` constraint to the 1.x stabilization line for publication, preventing mixed 0.x/1.x resolution across the fleet API surface.
+- Corrected repository and documentation links to the current GitHub namespace and `warpgogol.com` publisher.
 - Unified hexadecimal string normalization across validators and converters, including optional `#`, whitespace, mixed case, and documented RGB shorthand forms.
 - Refreshed `wfile`, aligned CI with active branches and the strict analyzer gate, and rewrote converter documentation around executable APIs.
 

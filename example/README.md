@@ -1,6 +1,6 @@
 # Example
 
-See also the package [UniColorPalette](https://github.com/signmotion/uni_color_palette) `example/all_palettes` folder with Flutter example that visualize palette.
+See also the package [UniColorPalette](https://github.com/syrokomskyi/uni_color_palette) `example/all_palettes` folder with Flutter example that visualize palette.
 
 ## Getting Started
 
