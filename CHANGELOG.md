@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ### Changed
 
+- Narrowed runtime dependency constraints to explicit current-version caret ranges: `collection` `^1.19.1`.
 - Removed the direct `wfile` dependency from the color model. Palette file loading now uses a small conditional `dart:io` adapter, keeping the color and palette model compilable for web and WebAssembly targets while preserving the existing `UniPalette.file` API on file-system platforms.
 
 ### Fixed
