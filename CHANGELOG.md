@@ -1,55 +1,75 @@
 # Changelog
 
-All notable changes to the project `UniColorModel` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Preserved opaque and explicit alpha when loading RGB/ARGB palette files, with deliberate validation for malformed rows and out-of-range channels.
-- Unified hexadecimal string normalization across validators and converters, including optional `#`, whitespace, mixed case, and documented RGB shorthand forms; malformed input now throws `FormatException` and missing channels no longer return sentinel `-1` values.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `wfile` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
+- Unified hexadecimal string normalization across validators and converters, including optional `#`, whitespace, mixed case, and documented RGB shorthand forms.
+- Refreshed `wfile`, aligned CI with active branches and the strict analyzer gate, and rewrote converter documentation around executable APIs.
+
+### Fixed
+
+- Opaque and explicit alpha are preserved when loading RGB/ARGB palette files.
+- Malformed rows and out-of-range channels now receive deliberate validation.
+- Malformed hexadecimal input now throws `FormatException`; missing channels no longer return sentinel `-1` values.
 - Restored value-object semantics for `UniColor` and `Names`: deep equality, stable hash codes, effective multilingual names, and accurate `hasName` behavior.
-- Corrected single-channel double-to-hex formatting, removed dead redesign residue, aligned CI with the active branches and strict analyzer gate, refreshed `wfile`, and rewrote converter documentation around executable APIs.
+- Corrected single-channel double-to-hex formatting and removed dead redesign residue.
 
 ## 0.2.2
 
-- Rollback-forward: restored the full typed-color API surface of 0.2.0 (`RgbInt8Color`, `ArgbInt8Color`, `Cmyk`, converters, extensions) that 0.2.1 inadvertently dropped. 0.2.1 shipped an incomplete channel-model redesign and broke downstream consumers; the redesign continues on the `redesign-5channel` branch toward a future 0.3.0. Dependency constraints stay modern: `wfile` ^0.5.4 (xml 7 / mime 2 line), `lints` 6.x.
+### Fixed
+
+- Rollback-forward: restored the full typed-color API surface of 0.2.0 (`RgbInt8Color`, `ArgbInt8Color`, `Cmyk`, converters, extensions) that 0.2.1 inadvertently dropped.
+- Kept modern dependency constraints: `wfile` ^0.5.4 and `lints` 6.x.
+
+### CI/Infra
+
+- The incomplete channel-model redesign continues on the `redesign-5channel` branch toward a future 0.3.0.
 
 ## 0.2.1
 
-- Upgraded dependency constraints: `wfile` ^0.5.4 (accepts the xml 7 / mime 2 line), `lints` 6.x. Published constraint no longer pins downstream consumers to wfile 0.4.x.
+### CI/Infra
+
+- Upgraded dependency constraints to `wfile` ^0.5.4 and `lints` 6.x so downstream consumers were not pinned to wfile 0.4.x.
 
 ## 0.2.0
-- Completed the unfinished upstream refactor of `UniPalette.iterableInt`: the author's tests encode the intended 5-channel layout (RGB right-aligned as `[0, 0, r, g, b]`, the packed alpha byte being a packing artifact), and both palette tests now run unskipped: 65/65 green.
+
+### Added
 
 - Provided converters and extractors for `UniColor<int>`.
-- Provided name, license and source to `UniPalette`.
+- Added name, license, and source metadata to `UniPalette`.
 - Implemented `RgbColor`.
-- Introduced `channel4` for representation CMYK and ACMYK model.
-- Introduced `UniColor<num>` for generalization the colors with `int` and `double` channels.
-- Introduced interfaces and mixins for color models. All tests passed.
-- Introduced `UniColor.copyWith()`. Refactoring.
-- `normalizedNameColor` without special symbols.
+- Introduced `channel4` for CMYK and ACMYK representation.
+- Introduced `UniColor<num>` to generalize integer and double channels.
+- Introduced interfaces and mixins for color models.
+- Introduced `UniColor.copyWith()`.
+- Introduced a tone bit-depth model and standardized converter names.
 
-- Moved `UniColor` converter to extension.
-- Moved some TODOs to the project [UniColorPalette](https://github.com/signmotion/uni_color_palette).
+### Changed
 
-- Updated a thoughts about color converters in `README`.
-- Introduced a tone `num bits`. See `README`.
-- Standardaized the names for color converters.
-- Noted converters and extractors.
+- Moved the `UniColor` converter to an extension.
+- Completed the `UniPalette.iterableInt` refactor using the intended 5-channel layout.
+- Optimized `RgbInt8ColorMix.int24` and ARGB/RGB integer conversion helpers.
+- Removed redundant int4/int10 color classes during converter development.
+- Restricted null in the `ArgbInt8Color.argb()` factory.
 
-- Optimized `RgbInt8ColorMix.int24`.
-- Optimized `argbInt8ToArgbInt8` and `argbInt8ToRgbInt8` for `List<int>`.
+### Fixed
 
-- Fixed mathematics operations for `UniColor`.
+- Fixed mathematical operations for `UniColor`.
+- Made `normalizedNameColor` omit special symbols.
 
-- Removed the color classes for bit depths `int 4` and `int 10`. Reason: Avoid unnecessary duplication during the development phase of converters.
-- Restricted a `null` for `ArgbInt8Color.argb()` factory.
+### CI/Infra
 
-- Upgraded dependencies.
-
-- Provided 50+ tests.
+- Added more than 50 tests and unskipped both palette tests.
 
 ## 0.1.0
 
-- Initial release. Separated from [UniColorName](https://github.com/signmotion/uni_color_name).
+### Added
+
+- Initial release, separated from `uni_color_name`.
