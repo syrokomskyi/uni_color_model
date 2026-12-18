@@ -26,7 +26,7 @@ void main() {
     });
 
     test('deep metadata equality uses values rather than list identity', () {
-      UniColor<int> color() => UniColor(
+      UniColor<int> color() => const UniColor(
         channelDepths: [8, 8, 8, 8, 8],
         channelRanges: [(0, 255), (0, 255), (0, 255), (0, 255), (0, 255)],
         model: ColorModel.rgb,
@@ -43,7 +43,7 @@ void main() {
     });
 
     test('hashCode is stable and consistent with equality', () {
-      UniColor<int> color() => UniColor(
+      UniColor<int> color() => const UniColor(
         channelDepths: [8, 8, 8, 8, 8],
         channelRanges: [(0, 255), (0, 255), (0, 255), (0, 255), (0, 255)],
         model: ColorModel.rgb,
@@ -80,12 +80,12 @@ void main() {
     test(
       'explicit default-language name wins inside the effective names map',
       () {
-        final color = RgbInt8Color(
+        const color = RgbInt8Color(
           channel1: 0x0a,
           channel2: 0x1b,
           channel3: 0x2c,
           name: 'red',
-          names: const Names({'en': 'rouge', 'de': 'rot'}),
+          names: Names({'en': 'rouge', 'de': 'rot'}),
         );
 
         expect(color.name, 'red');

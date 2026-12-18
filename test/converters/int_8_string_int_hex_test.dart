@@ -16,7 +16,7 @@ void main() {
     test('argbInt8ToArgbInt8Color', () {
       expect(
         b.argbInt8ToArgbInt8Color,
-        ArgbInt8Color(
+        const ArgbInt8Color(
           channel0: 0x00,
           channel1: 0x0a,
           channel2: 0x1b,
@@ -56,7 +56,7 @@ void main() {
     test('rgbInt8ToArgbInt8Color', () {
       expect(
         b.rgbInt8ToArgbInt8Color,
-        ArgbInt8Color(
+        const ArgbInt8Color(
           channel0: 0xff,
           channel1: 0x0a,
           channel2: 0x1b,
@@ -82,7 +82,7 @@ void main() {
     test('rgbInt8ToRgbInt8Color', () {
       expect(
         b.rgbInt8ToRgbInt8Color,
-        RgbInt8Color(channel1: 0x0a, channel2: 0x1b, channel3: 0x2c),
+        const RgbInt8Color(channel1: 0x0a, channel2: 0x1b, channel3: 0x2c),
       );
     });
 
@@ -105,7 +105,7 @@ void main() {
       expect(decorated.rgbInt8ToRgbInt8ListIntBits, [0x0a, 0x1b, 0x2c]);
       expect(
         decorated.rgbInt8ToArgbInt8Color,
-        ArgbInt8Color(
+        const ArgbInt8Color(
           channel0: 0xff,
           channel1: 0x0a,
           channel2: 0x1b,
@@ -122,7 +122,7 @@ void main() {
       expect(decorated.argbInt8ToArgbInt8ListIntBits, [0xff, 0x0a, 0x1b, 0x2c]);
       expect(
         decorated.argbInt8ToArgbInt8Color,
-        ArgbInt8Color(
+        const ArgbInt8Color(
           channel0: 0xff,
           channel1: 0x0a,
           channel2: 0x1b,

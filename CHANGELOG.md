@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
+## Unreleased
+
+### Added
+
+- Added concrete `CmykInt8Color`, `HslDoubleColor`, `HsvDoubleColor`, and `XyzDoubleColor` models with semantic factories and channel accessors.
+- Added RGB-centered color-space conversions between RGB/ARGB, HSL, HSV, CMYK, and CIE XYZ, including metadata propagation and chaining through normalized RGB.
+- Added normalized-double-to-int8 RGB/ARGB representation conversions with scaling and clipping.
+
+### Changed
+
+- `ArgbInt8Color` now exposes the red/green/blue channel contract and preserves alpha in its hexadecimal string representation.
+- Broadened the package description and documentation from RGB/ARGB-only conversion to the implemented color-space conversion surface.
+
+### Fixed
+
+- Restored practical `const` construction for color value types by removing compile-time-incompatible list-length assertions from the shared constructor.
+- Corrected normalized double RGB/ARGB conversion to int8 so `[0, 1]` channels scale to `[0, 255]` instead of rounding to only black or full-intensity channels.
+
 ## 1.2.0
 
 ### Changed

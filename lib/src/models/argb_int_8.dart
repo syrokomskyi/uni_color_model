@@ -1,7 +1,9 @@
 part of '../../uni_color_model.dart';
 
 /// ARGB int 8 model of color.
-class ArgbInt8Color extends Int8Color {
+class ArgbInt8Color extends Int8Color
+    with RgbIntColorMix, RgbInt8ColorMix
+    implements RgbColor {
   const ArgbInt8Color({
     super.channelPresentation,
     required super.channel0,
@@ -18,4 +20,7 @@ class ArgbInt8Color extends Int8Color {
 
   factory ArgbInt8Color.argb(int a, int r, int g, int b) =>
       ArgbInt8Color(channel0: a, channel1: r, channel2: g, channel3: b);
+
+  @override
+  String toString() => argbInt8StringIntHex;
 }

@@ -23,8 +23,7 @@ class UniColor<T> implements Comparable<UniColor<T>> {
     this._name,
     this._names,
     this.group = '',
-  }) : assert(channelDepths.length == 5),
-       assert(channelRanges.length == 5);
+  });
 
   /// Bits per channels including [channel0].
   /// [channel0] goes first.

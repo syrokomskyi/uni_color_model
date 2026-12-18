@@ -1,6 +1,6 @@
 # Example
 
-This example demonstrates `uni_color_model` in a single-file Dart program: an integer RGB color converted to typed form and inspected through public getters.
+This example demonstrates `uni_color_model` in a single-file Dart program: an integer RGB color converted to typed form, inspected through public getters, converted to HSL and CMYK, and round-tripped back to RGB.
 
 ## Prerequisites
 
@@ -22,4 +22,7 @@ Expected output:
 1805db
 false
 Red channel: #18
+HSL hue: 245
+CMYK: e3f90024
+HSL round trip: 1805db
 ```

@@ -1,6 +1,6 @@
 name: uni_color_model
 description: >-
-  Typed RGB/ARGB color values, channel conversion extensions, and palette containers for pure Dart projects.
+  Typed RGB/ARGB, CMYK, HSL, HSV, and XYZ color values, conversion extensions, and palette containers for pure Dart projects.
 repository: https://github.com/syrokomskyi/uni_color_model
 topics:
   - color
