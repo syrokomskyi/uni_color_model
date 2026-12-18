@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.3.0
+
 ### Added
 
 - Added concrete `CmykInt8Color`, `HslDoubleColor`, `HsvDoubleColor`, and `XyzDoubleColor` models with semantic factories and channel accessors.
