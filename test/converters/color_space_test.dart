@@ -120,6 +120,32 @@ void main() {
   });
 
   group('round trips', () {
+    test('round-trips achromatic colors through HSL', () {
+      for (final channel in [0, 1, 64, 128, 254, 255]) {
+        final source = RgbInt8Color.rgb(channel, channel, channel);
+
+        final hsl = source.hslDoubleColor;
+        final roundTrip = hsl.rgbInt8Color;
+
+        expect(hsl.hue, closeTo(0, 1e-9), reason: 'hue for channel $channel');
+        expect(
+          hsl.saturation,
+          closeTo(0, 1e-9),
+          reason: 'saturation for channel $channel',
+        );
+        expect(
+          hsl.lightness,
+          closeTo(channel / 255, 1e-9),
+          reason: 'lightness for channel $channel',
+        );
+        expect(
+          (roundTrip.r, roundTrip.g, roundTrip.b),
+          (channel, channel, channel),
+          reason: 'HSL round trip for achromatic channel $channel',
+        );
+      }
+    });
+
     test('round-trips primary colors through HSL and HSV', () {
       for (final channels in [
         (255, 0, 0),
